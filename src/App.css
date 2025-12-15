@@ -1,0 +1,446 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.App {
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  padding: 80px 0;
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 60px 0;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(13, 110, 253, 0.6);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.fade-in-down {
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.8s ease-out;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.8s ease-out;
+}
+
+.hover-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.hover-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.15) !important;
+}
+
+.navbar {
+  padding: 1rem 0;
+  animation: slideInDown 0.6s ease-out;
+}
+
+.navbar-brand {
+  letter-spacing: 2px;
+  font-weight: 700;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.nav-link {
+  margin: 0 0.5rem;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #0d6efd;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link:hover {
+  color: #0d6efd !important;
+}
+
+.hero-title {
+  animation: fadeInDown 1s ease-out;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.hero-subtitle {
+  animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+.hero-description {
+  animation: fadeInUp 1s ease-out 0.4s both;
+}
+
+.hero-buttons {
+  animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+.hero-socials {
+  animation: fadeInUp 1s ease-out 0.8s both;
+}
+
+.btn {
+  transition: all 0.3s ease;
+  border-radius: 50px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+  border: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(13, 110, 253, 0.3);
+  background: linear-gradient(135deg, #0a58ca 0%, #0d6efd 100%);
+}
+
+.btn-outline-light:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+}
+
+.section-title {
+  animation: fadeInDown 0.8s ease-out;
+  position: relative;
+  padding-bottom: 20px;
+  display: inline-block;
+  width: 100%;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #0d6efd, #0dcaf0);
+  border-radius: 2px;
+  animation: slideInLeft 0.8s ease-out;
+}
+
+.skill-card {
+  animation: fadeInUp 0.6s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(13, 110, 253, 0.1) 0%, transparent 70%);
+  animation: spin 20s linear infinite;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.skill-card:hover::before {
+  opacity: 1;
+}
+
+.skill-icon {
+  animation: float 3s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+
+.skill-card:hover .skill-icon {
+  transform: scale(1.2) rotate(10deg);
+  animation: none;
+}
+
+.experience-card {
+  animation: fadeInUp 0.6s ease-out;
+  border-left: 4px solid #0d6efd;
+}
+
+.experience-card:hover {
+  border-left-color: #0dcaf0;
+  transform: translateX(10px);
+}
+
+.project-card {
+  animation: fadeInUp 0.6s ease-out;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15) !important;
+}
+
+.project-image-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-image {
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-image {
+  transform: scale(1.1);
+}
+
+.project-card:hover .project-overlay {
+  opacity: 1 !important;
+}
+
+.project-overlay {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tech-badge {
+  font-size: 0.75rem;
+  padding: 0.4rem 0.6rem;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.featured-project {
+  border: 2px solid #0d6efd;
+}
+
+.contact-icon {
+  animation: glow 2s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+
+.contact-icon:hover {
+  animation: none;
+  transform: scale(1.1) rotate(360deg);
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.social-link:hover {
+  background: #0d6efd;
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 10px 20px rgba(13, 110, 253, 0.3);
+}
+
+.count-number {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 2.5rem;
+  color: #0d6efd;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.counter {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.timeline-dot {
+  width: 15px;
+  height: 15px;
+  background: #0d6efd;
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+footer {
+  animation: slideInUp 0.6s ease-out;
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .section-title::after {
+    width: 60px;
+  }
+}
+
+
+.flash-highlight {
+  box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.25);
+  transition: box-shadow 0.4s ease;
+}
+
+/* navbar hide/show transition */
+.transition-nav {
+  transition: transform 0.28s ease, opacity 0.28s ease;
+  will-change: transform, opacity;
+}
+
+/* hidden state: move navbar up and hide visually */
+.nav-hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ViewDesigns / lightbox and highlight */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 1045;
+}
+.lightbox-content {
+  position: fixed;
+  z-index: 1050;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 92%;
+  max-width: 1000px;
+  height: 82%;
+  overflow: hidden;
+}
+.lightbox-body {
+  height: calc(100% - 42px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.design-lightbox img, .design-lightbox iframe {
+  border: none;
+  display: block;
+}
+
+/* flash highlight when navigating to a card */
+.flash-highlight {
+  box-shadow: 0 0 0 6px rgba(255, 193, 7, 0.18);
+  transition: box-shadow 0.45s ease;
+}
+
+/* ensure lightbox layout on small screens */
+@media (max-width: 576px) {
+  .lightbox-content { width: 96%; height: 88%; }
+}
